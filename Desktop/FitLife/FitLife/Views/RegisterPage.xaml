@@ -1,0 +1,101 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitLife.Views.RegisterPage"
+             Title="RegisterPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FEF3E2">
+
+    <ScrollView VerticalOptions="Center" HorizontalOptions="Center">
+        <VerticalStackLayout 
+                Spacing="16" 
+                Padding="30,0" 
+                VerticalOptions="Center"
+                HorizontalOptions="Center">
+
+            <Image Source="https://cdn.pixabay.com/photo/2016/03/31/19/09/apple-1294762_1280.png" 
+                   WidthRequest="100" 
+                   HeightRequest="100" 
+                   HorizontalOptions="Center" 
+                   Margin="0,0,0,20" />
+
+            <Label Text="Registracija" 
+                   FontSize="28" 
+                   FontFamily="GrandHotel" 
+                   TextColor="#FA4032" 
+                   HorizontalOptions="Center" 
+                   Margin="0,0,0,5" />
+
+            <Label Text="Kreirajte svoj profil" 
+                   FontSize="18" 
+                   TextColor="#666666" 
+                   HorizontalOptions="Center" 
+                   Margin="0,0,0,30" />
+
+            <!-- Email Entry -->
+            <VerticalStackLayout Spacing="5">
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Image Source="mail.png" HeightRequest="24" WidthRequest="24" VerticalOptions="Center" />
+                    <Entry x:Name="entryEmail" 
+                           Placeholder="E-mail" 
+                           Text="{Binding Email}" 
+                           Keyboard="Email" 
+                           FontSize="16" 
+                           TextColor="#333333" />
+                </StackLayout>
+                <BoxView HeightRequest="1" Color="#CCCCCC" />
+            </VerticalStackLayout>
+
+            <!-- Password Entry -->
+            <VerticalStackLayout Spacing="5" Margin="0,10,0,0">
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Image Source="pass.png" HeightRequest="24" WidthRequest="24" VerticalOptions="Center" />
+                    <Entry x:Name="entrySifra" 
+                           Placeholder="Password" 
+                           IsPassword="True" 
+                           Text="{Binding Password}" 
+                           FontSize="16" 
+                           TextColor="#333333" />
+                </StackLayout>
+                <BoxView HeightRequest="1" Color="#CCCCCC" />
+            </VerticalStackLayout>
+
+            <!-- Confirm Password Entry -->
+            <VerticalStackLayout Spacing="5" Margin="0,10,0,20">
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Image Source="pass.png" HeightRequest="24" WidthRequest="24" VerticalOptions="Center" />
+                    <Entry x:Name="entryPotvrdiSifru" 
+                           Placeholder="Confirm Password" 
+                           IsPassword="True" 
+                           Text="{Binding ConfirmPassword}" 
+                           FontSize="16" 
+                           TextColor="#333333" />
+                </StackLayout>
+                <BoxView HeightRequest="1" Color="#CCCCCC" />
+            </VerticalStackLayout>
+
+            <!-- Confirm Button -->
+            <Button Text="Potvrdi" 
+                    Command="{Binding RegisterCommand}" 
+                    FontSize="18" 
+                    HeightRequest="50" 
+                    BackgroundColor="#FAB12F" 
+                    TextColor="White" 
+                    CornerRadius="10" 
+                    HorizontalOptions="Center" />
+
+            <!-- Back Button -->
+            <Button Text="Nazad"
+                    FontSize="16"
+                    BackgroundColor="Transparent"
+                    TextColor="#FA4032"
+                    BorderColor="#FA4032"
+                    BorderWidth="1"
+                    WidthRequest="120"
+                    HeightRequest="44"
+                    CornerRadius="10"
+                    HorizontalOptions="Center"
+                    Clicked="Button_Clicked_Back" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

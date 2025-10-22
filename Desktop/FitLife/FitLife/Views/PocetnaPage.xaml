@@ -1,0 +1,101 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitLife.Views.Pocetna"
+             Title="PocetnaPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FEF3E2">
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="30, 20"
+                             VerticalOptions="CenterAndExpand" 
+                             HorizontalOptions="FillAndExpand">
+
+            <Label Text="{Binding UserName, StringFormat='POZDRAV!'}" 
+                   FontSize="28" 
+                   FontFamily="GrandHotel" 
+                   TextColor="#FA4032" 
+                   HorizontalOptions="Center" 
+                   Margin="0,0,0,5" />
+
+            <Label Text="Jeste li spremni započeti zdraviji život?" 
+                   FontSize="18" 
+                   TextColor="#666666" 
+                   HorizontalOptions="Center" 
+                   Margin="0,0,0,30" />
+
+            <Label Text="Unesite svoje podatke:" 
+                   FontSize="16" 
+                   TextColor="#333333" 
+                   HorizontalOptions="Center" 
+                   Margin="0,0,0,20" />
+
+            <VerticalStackLayout Spacing="5">
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Image Source="weight.png" HeightRequest="24" WidthRequest="24" VerticalOptions="Center" />
+                    <Entry Text="{Binding Weight}" 
+                           Placeholder="Težina (kg)" 
+                           Keyboard="Numeric" 
+                           FontSize="16" 
+                           TextColor="#333333"
+                           PlaceholderColor="#AAAAAA" />
+                </StackLayout>
+                <BoxView HeightRequest="1" Color="#CCCCCC" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Image Source="height.png" HeightRequest="24" WidthRequest="24" VerticalOptions="Center" />
+                    <Entry Text="{Binding Height}" 
+                           Placeholder="Visina (cm)" 
+                           Keyboard="Numeric" 
+                           FontSize="16" 
+                           TextColor="#333333"
+                           PlaceholderColor="#AAAAAA" />
+                </StackLayout>
+                <BoxView HeightRequest="1" Color="#CCCCCC" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Image Source="age.png" HeightRequest="24" WidthRequest="24" VerticalOptions="Center" />
+                    <Entry Text="{Binding Age}" 
+                           Placeholder="Godine" 
+                           Keyboard="Numeric" 
+                           FontSize="16" 
+                           TextColor="#333333"
+                           PlaceholderColor="#AAAAAA" />
+                </StackLayout>
+                <BoxView HeightRequest="1" Color="#CCCCCC" />
+            </VerticalStackLayout>
+
+            <Label Text="Spol:" 
+                   FontSize="16" 
+                   TextColor="#333333" 
+                   HorizontalOptions="Start" 
+                   Margin="0,10,0,5" />
+            <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand">
+                <RadioButton Content="Muški" 
+                             GroupName="Gender" 
+                             IsChecked="{Binding IsMale}" 
+                             Value="Muški" 
+                             FontSize="16" 
+                             TextColor="#333333" />
+                <RadioButton Content="Ženski" 
+                             GroupName="Gender" 
+                             IsChecked="{Binding IsFemale}" 
+                             Value="Ženski" 
+                             FontSize="16" 
+                             TextColor="#333333"
+                             Margin="20,0,0,0" />
+            </StackLayout>
+
+            <Button Text="Prikazi moj rezultat" 
+                    Command="{Binding CalculateBMICommand}" 
+                    FontSize="18" 
+                    HeightRequest="50" 
+                    BackgroundColor="#FAB12F" 
+                    TextColor="White" 
+                    CornerRadius="10" 
+                    HorizontalOptions="CenterAndExpand" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

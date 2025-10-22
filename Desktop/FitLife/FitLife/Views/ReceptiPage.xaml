@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:FitLife.Views"
+             x:Class="FitLife.Views.ReceptiPage"
+             Title="Recepti"
+             BackgroundColor="#FEF3E2">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="15">
+       
+            <Image Source="https://www.pnbmetlife.com/content/dam/pnb-metlife/images/icons/bmi-calculator/meter.png"
+                   HeightRequest="150"
+                   WidthRequest="150"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Prikaz recepata"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#FA4032" />
+
+            <CollectionView ItemsSource="{Binding FilteriraniRecepti}"
+                            Grid.Row="1"
+                            ItemsLayout="VerticalGrid, 2">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#CCCCCC" Padding="10" Margin="10" CornerRadius="15" BackgroundColor="White">
+                            <StackLayout Spacing="10">
+                                <Image Source="{Binding Slika}" 
+                                       HeightRequest="150" 
+                                       WidthRequest="150" 
+                                       HorizontalOptions="Center" />
+
+                                <Label Text="{Binding Opis}" 
+                                       FontSize="16" 
+                                       TextColor="#333333"
+                                       HorizontalOptions="Center"
+                                       MaxLines="2" />
+
+
+                                <Label Text="{Binding Kalorije, StringFormat='Kalorije: {0} kcal'}" 
+                                       FontSize="14" 
+                                       TextColor="#333333"
+                                       HorizontalOptions="Start" />
+                            </StackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Nazad"
+                    FontSize="16"
+                    BackgroundColor="Transparent"
+                    TextColor="#FA4032"
+                    BorderColor="#FA4032"
+                    BorderWidth="1"
+                    HeightRequest="44"
+                    CornerRadius="10"
+                    HorizontalOptions="Center"
+                    Clicked="Button_Back" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FitLife.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:FitLife.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Title="FitLife">
+
+   
+
+    <ShellContent
+        Title="Dashboard"
+        ContentTemplate="{DataTemplate local:DashboardView}"
+        Route="DashboardView" />
+
+    <ShellContent 
+        Title="LoginPage"
+        ContentTemplate="{DataTemplate local:LoginPageView}"
+        Route="LoginPageView" />
+
+    <ShellContent
+        Title="RegisterPage"
+        ContentTemplate="{DataTemplate local:RegisterPage}"
+        Route="RegisterPage" />
+    <ShellContent 
+        Title="Recepti" 
+        ContentTemplate="{DataTemplate local:ReceptiPage}" 
+        Route="ReceptiPage" />
+    <ShellContent 
+        Title="Rezultati" 
+        ContentTemplate="{DataTemplate local:RezultatiPage}" 
+        Route="RezultatiPage" />
+    <ShellContent 
+    Title="Pocetna" 
+    ContentTemplate="{DataTemplate local:Pocetna}" 
+    Route="PocetnaPage" />
+
+
+
+    <TabBar x:Name="TabBar" Route="Pocetna">
+
+        <Tab Title="Početna" Icon="homew.png" >
+            <ShellContent Route="Pocetna" ContentTemplate="{DataTemplate local:Pocetna}"/>
+        </Tab>
+        
+        <Tab Title="Profil" Icon="profilew.png" >
+            <ShellContent Route="ProfilePage" ContentTemplate="{DataTemplate local:ProfilePage}"/>
+        </Tab>
+
+
+
+
+
+    </TabBar>
+
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Style TargetType="TabBar">
+                <Setter Property="Shell.TabBarBackgroundColor"
+            Value="#FA812F" />
+                <Setter Property="Shell.TabBarTitleColor"
+            Value="AntiqueWhite" />
+                <Setter Property="Shell.TabBarUnselectedColor"
+             Value="AntiqueWhite"/>
+            </Style>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+</Shell>

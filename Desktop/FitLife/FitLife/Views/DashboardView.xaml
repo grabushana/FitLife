@@ -1,0 +1,55 @@
+ <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Shell.NavBarIsVisible="False"
+             x:Class="FitLife.Views.DashboardView"
+             Title="DashboardView"
+            BackgroundColor="#FEF3E2">
+    <VerticalStackLayout 
+            Spacing="16"
+            Padding="30,0"
+            VerticalOptions="Center">
+        <Image Source="https://cdn-icons-png.flaticon.com/256/9168/9168358.png" WidthRequest="150" HeightRequest="150" />
+        <Label
+                
+                Text="FitLife"
+                FontFamily="GrandHotel"
+                 TextColor="#FA4032"
+                FontSize="78"
+                HorizontalOptions="Center"
+            
+            Margin="0,90,0,-15"/>
+
+        <Label
+                Text="Dobrodošli"
+                TextColor="#FA4032"
+                SemanticProperties.HeadingLevel="Level2"
+                FontSize="21"
+                FontAttributes="Bold"
+                FontFamily="PlayfairDisplay"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                Margin="0,0,0,50"/>
+        <Button 
+                Text="Register" 
+                TextColor="#FEF3E2"
+                FontAttributes="Bold"
+                FontSize="20"
+                HeightRequest="52"
+            Margin="0,0,0,0"
+                BackgroundColor="#FAB12F"
+                Clicked="Register_Button_Clicked"
+                >
+        </Button>
+        <Button 
+                Text="Login"  
+                TextColor="#FEF3E2"
+                FontAttributes="Bold"
+                FontSize="20"
+                HeightRequest="52"
+                BackgroundColor="#FAB12F"
+                Clicked="Login_Button_Clicked"
+                >
+        </Button>
+
+    </VerticalStackLayout>
+</ContentPage>
